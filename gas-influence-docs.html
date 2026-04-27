@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gas Price Influence Pipeline — Modo Energy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #F8F8FB;
+      --bg-surface-1: #FFFFFF;
+      --bg-surface-2: #F8F8FB;
+      --bg-surface-3: #EAEAF2;
+      --border-subtle: #EAEAF2;
+      --border-default: #EAEAF2;
+      --border-strong: #CDCDDE;
+      --text-primary: #1A1A1A;
+      --text-secondary: #4C4C71;
+      --text-tertiary: #8C8CAA;
+      --text-accent: #705FE6;
+      --status-complete: #27AE60;
+      --status-complete-bg: rgba(39, 174, 96, 0.08);
+      --status-progress: #F2994A;
+      --status-progress-bg: rgba(242, 153, 74, 0.08);
+      --status-warning: #E84365;
+      --status-warning-bg: rgba(232, 67, 101, 0.08);
+      --purple: #705FE6;
+      --purple-light: #ECEAFA;
+      --shadow: 0 1px 3px rgba(18,18,43,0.12);
+      --shadow-md: 0 4px 14px rgba(18,18,43,0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-base);
+      min-height: 100vh;
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Header ── */
+    .header {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border-default);
+      padding: 0 40px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow);
+    }
+
+    .header-left { display: flex; align-items: center; gap: 16px; }
+
+    .wordmark {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      color: #1A1A1A;
+      text-transform: uppercase;
+    }
+
+    .header-divider {
+      width: 1px;
+      height: 20px;
+      background: var(--border-strong);
+    }
+
+    .header-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-gb {
+      background: rgba(47, 128, 237, 0.08);
+      color: #2F80ED;
+      border: 1px solid rgba(47, 128, 237, 0.25);
+    }
+
+    .badge-live {
+      background: var(--status-complete-bg);
+      color: var(--status-complete);
+      border: 1px solid rgba(39, 174, 96, 0.25);
+    }
+
+    /* ── Layout ── */
+    .page-wrapper {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    .page-header {
+      margin-bottom: 32px;
+    }
+
+    .page-header h1 {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .page-header p {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      max-width: 680px;
+    }
+
+    .page-header-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* ── Section cards ── */
+    .section {
+      background: #FFFFFF;
+      border: 1px solid var(--border-default);
+      border-radius: 8px;
+      margin-bottom: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .section-header {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .section-icon-purple { background: var(--purple-light); }
+    .section-icon-green  { background: var(--status-complete-bg); }
+    .section-icon-orange { background: var(--status-progress-bg); }
+    .section-icon-blue   { background: rgba(47,128,237,0.08); }
+
+    .section-header h2 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .section-body {
+      padding: 20px 24px;
+    }
+
+    /* ── Prose ── */
+    .prose p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 12px;
+    }
+
+    .prose p:last-child { margin-bottom: 0; }
+
+    /* ── Formula box ── */
+    .formula-box {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-default);
+      border-left: 3px solid var(--purple);
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 16px 0;
+      font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
+      font-size: 13px;
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    .formula-comment {
+      color: var(--text-tertiary);
+      font-style: italic;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+    }
+
+    /* ── File tree ── */
+    .file-tree {
+      font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
+      font-size: 12.5px;
+      line-height: 1.8;
+      color: var(--text-secondary);
+    }
+
+    .file-tree .tree-dir  { color: var(--text-primary); font-weight: 600; }
+    .file-tree .tree-key  { color: var(--purple); }
+    .file-tree .tree-note { color: var(--text-tertiary); font-style: italic; font-family: 'DM Sans', sans-serif; font-size: 12px; }
+
+    /* ── Steps ── */
+    .steps { display: flex; flex-direction: column; gap: 0; }
+
+    .step {
+      display: flex;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .step:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--purple-light);
+      color: var(--purple);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .step-content { flex: 1; }
+
+    .step-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .step-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .step-desc code {
+      background: var(--bg-surface-3);
+      border: 1px solid var(--border-default);
+      border-radius: 3px;
+      padding: 1px 5px;
+      font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
+      font-size: 12px;
+      color: var(--purple);
+    }
+
+    /* ── Charts grid ── */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .charts-grid { grid-template-columns: 1fr; }
+    }
+
+    .chart-card {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-default);
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+
+    .chart-card-icon { font-size: 20px; margin-bottom: 8px; }
+
+    .chart-card-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .chart-card-file {
+      font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
+      font-size: 11px;
+      color: var(--purple);
+      margin-bottom: 6px;
+    }
+
+    .chart-card-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* ── Caveat box ── */
+    .caveat {
+      background: var(--status-warning-bg);
+      border: 1px solid rgba(232, 67, 101, 0.2);
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin-top: 16px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .caveat-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+
+    .caveat-text { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+    .caveat-text strong { color: var(--text-primary); }
+
+    /* ── Info row ── */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 560px) { .info-grid { grid-template-columns: 1fr; } }
+
+    .info-item { }
+
+    .info-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-tertiary);
+      margin-bottom: 4px;
+    }
+
+    .info-value {
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+
+    /* ── Footer ── */
+    .page-footer {
+      text-align: center;
+      margin-top: 48px;
+      font-size: 12px;
+      color: var(--text-tertiary);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-left">
+      <span class="wordmark">Modo</span>
+      <div class="header-divider"></div>
+      <span class="header-title">Gas Price Influence — Pipeline Docs</span>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <span class="badge badge-gb">GB</span>
+      <span class="badge badge-live">Live</span>
+    </div>
+  </header>
+
+  <div class="page-wrapper">
+
+    <div class="page-header">
+      <div class="page-header-meta">
+        <span class="badge badge-gb">GB Market</span>
+        <span style="font-size:12px;color:var(--text-tertiary);">Owner: Ed Porter</span>
+        <span style="font-size:12px;color:var(--text-tertiary);">Updated: April 2026</span>
+      </div>
+      <h1>Gas Price Influence Pipeline</h1>
+      <p>Tracks what percentage of GB N2EX day-ahead power price hours were set by gas — i.e. hours where the market price was at or above the short-run marginal cost of the most efficient CCGT. Covers 2022 to present, updated monthly.</p>
+    </div>
+
+    <!-- What it measures -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon section-icon-purple">⚡</div>
+        <h2>What it measures</h2>
+      </div>
+      <div class="section-body">
+        <div class="prose">
+          <p>For every hour of every day since January 2022, the pipeline computes the short-run marginal cost (SRMC) of a best-in-class CCGT and compares it to the N2EX day-ahead power price. If the N2EX price ≥ (SRMC − ramp discount), gas is deemed to be the marginal price-setter for that hour.</p>
+          <p>The result is a daily count of "gas-influenced hours" which accumulates through the year — giving a clear annual picture of how much of GB's wholesale power market was priced off gas.</p>
+          <p>The ramp discount (−£15/MWh) accounts for hours where CCGTs bid below their full SRMC when ramping up — covering start-up costs, forward contracts, and minimum stable generation commitments.</p>
+        </div>
+
+        <div class="formula-box">
+          SRMC (£/MWh) = (gas_SAP × 10) / 0.58 + ((ETS + CPS) × 0.202) / 0.58 + O&amp;M
+          <br>
+          Threshold = SRMC − £15/MWh ramp discount
+          <br><br>
+          <span class="formula-comment">
+            0.58 = CCGT thermal efficiency (NCV) &nbsp;|&nbsp; 0.202 tCO₂/MWh = gas carbon intensity<br>
+            ETS = UK ETS daily price (£/t) &nbsp;|&nbsp; CPS = Carbon Price Support £18/t (frozen since 2015)<br>
+            O&amp;M = £1.69/MWh (€2/MWh) &nbsp;|&nbsp; Capped at £500/MWh before ramp discount applied
+          </span>
+        </div>
+
+        <div class="info-grid" style="margin-top:16px;">
+          <div class="info-item">
+            <div class="info-label">Power price source</div>
+            <div class="info-value">N2EX day-ahead hourly (Modo API)</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Gas price source</div>
+            <div class="info-value">System Average Price, SAP (Modo API)</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Carbon price source</div>
+            <div class="info-value">UK ETS — Investing.com weekly closes (primary); ICAP auction data (secondary/fill)</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Coverage</div>
+            <div class="info-value">Jan 2022 – present (daily granularity)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon section-icon-blue">📊</div>
+        <h2>Charts produced</h2>
+      </div>
+      <div class="section-body">
+        <div class="charts-grid">
+          <div class="chart-card">
+            <div class="chart-card-icon">📈</div>
+            <div class="chart-card-title">Cumulative annual hours</div>
+            <div class="chart-card-file">gas_influence_cumul_monthly.html</div>
+            <div class="chart-card-desc">One line per year (2022–present). X-axis: months. Shows how "gas-heavy" each year has been vs prior years.</div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-card-icon">📅</div>
+            <div class="chart-card-title">March deep-dive</div>
+            <div class="chart-card-file">gas_influence_march.html</div>
+            <div class="chart-card-desc">Daily cumulative hours for March only, across all years. Good for spotting wind/demand drivers year-on-year.</div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-card-icon">📅</div>
+            <div class="chart-card-title">April deep-dive</div>
+            <div class="chart-card-file">gas_influence_april.html</div>
+            <div class="chart-card-desc">Daily cumulative hours for April only, across all years. 2026 line updates as April progresses.</div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-card-icon">⚡</div>
+            <div class="chart-card-title">Cumulative CCGT generation</div>
+            <div class="chart-card-file">ccgt_generation_cumul.html</div>
+            <div class="chart-card-desc">GWh generated by UK CCGT fleet, running total from Jan 1 each year. Sourced from Elexon FUELHH via Modo API. Run <code>fetch/fetch_fuelhh_ccgt.py</code> to update.</div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-card-icon">💷</div>
+            <div class="chart-card-title">UK ETS carbon prices</div>
+            <div class="chart-card-file">carbon_prices.html</div>
+            <div class="chart-card-desc">Daily UK ETS price series used in SRMC calculation. UK auction, UK secondary, and EU ETS (GBP equiv.).</div>
+          </div>
+        </div>
+        <div style="margin-top:12px;">
+          <p style="font-size:12px;color:var(--text-tertiary);">All charts are standalone Plotly HTML files using the Modo template (DM Sans, Modo colour palette, MODOENERGY wordmark).</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- File locations -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon section-icon-green">📁</div>
+        <h2>File locations</h2>
+      </div>
+      <div class="section-body">
+        <div class="file-tree">
+          <div><span class="tree-dir">Claude/gas-influence/</span></div>
+          <div>&nbsp;&nbsp;├── <span class="tree-key">config.py</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tree-note">All constants: efficiency, CO₂ intensity, price cap, API key, colours</span></div>
+          <div>&nbsp;&nbsp;├── <span class="tree-key">run.py</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tree-note">Entry point — runs full pipeline end to end</span></div>
+          <div>&nbsp;&nbsp;├── fetch/</div>
+          <div>&nbsp;&nbsp;│&nbsp;&nbsp; ├── fetch_n2ex.py &nbsp;&nbsp;&nbsp;&nbsp;<span class="tree-note">N2EX hourly day-ahead prices from Modo API</span></div>
+          <div>&nbsp;&nbsp;│&nbsp;&nbsp; ├── fetch_gas_sap.py &nbsp;<span class="tree-note">Gas SAP (System Average Price) from Modo API</span></div>
+          <div>&nbsp;&nbsp;│&nbsp;&nbsp; └── fetch_carbon.py &nbsp;&nbsp;<span class="tree-note">Builds daily UK ETS series via interpolation</span></div>
+          <div>&nbsp;&nbsp;├── compute/</div>
+          <div>&nbsp;&nbsp;│&nbsp;&nbsp; └── compute_srmc.py &nbsp;&nbsp;<span class="tree-note">Applies SRMC formula, counts gas-influenced hours</span></div>
+          <div>&nbsp;&nbsp;├── data/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tree-note">Cached data — do not delete</span></div>
+          <div>&nbsp;&nbsp;│&nbsp;&nbsp; ├── <span class="tree-key">gas_influence_daily.csv</span> &nbsp;&nbsp;<span class="tree-note">Master output: daily gas-influenced hrs + cumulative YTD</span></div>
+          <div>&nbsp;&nbsp;│&nbsp;&nbsp; ├── n2ex_clean.json &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tree-note">Cached N2EX prices (API results)</span></div>
+          <div>&nbsp;&nbsp;│&nbsp;&nbsp; ├── gas_clean.json &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tree-note">Cached gas SAP prices (API results)</span></div>
+          <div>&nbsp;&nbsp;│&nbsp;&nbsp; ├── <span class="tree-key">investing_uka.csv</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tree-note">UK ETS weekly closes — replace this to update 2026 carbon</span></div>
+          <div>&nbsp;&nbsp;│&nbsp;&nbsp; └── icap_carbon.csv &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tree-note">ICAP auction prices (gap-fill for pre-Investing.com dates)</span></div>
+          <div>&nbsp;&nbsp;└── charts/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tree-note">Output HTML charts</span></div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ├── gas_influence_cumul_monthly.html</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ├── gas_influence_march.html</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; └── carbon_prices.html</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- How to update -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon section-icon-orange">🔄</div>
+        <h2>How to update</h2>
+      </div>
+      <div class="section-body">
+        <div class="steps">
+
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <div class="step-title">Update the UK ETS carbon price data</div>
+              <div class="step-desc">
+                There is no live API for UK ETS prices — this is the only manual step.
+                Go to <strong>Investing.com → UK Emissions Allowances Energy c1 → Historical Data</strong>,
+                download the CSV, and replace <code>data/investing_uka.csv</code>.
+                The file should be UTF-8 with BOM (the site's default); the pipeline handles this automatically.
+              </div>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <div class="step-title">Set your Modo API key</div>
+              <div class="step-desc">
+                <code>export MODO_API_KEY=your_key_here</code> in your terminal before running.
+                The pipeline fetches N2EX and gas SAP from <code>api.modoenergy.com/pub/v1</code>.
+              </div>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <div class="step-title">Run the pipeline</div>
+              <div class="step-desc">
+                <code>cd "Desktop/Coding stuff/Claude/gas-influence" && python run.py</code>
+                <br>This re-fetches N2EX + gas SAP for any new dates, rebuilds
+                <code>gas_influence_daily.csv</code>, and regenerates all three charts.
+              </div>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-content">
+              <div class="step-title">Check the output</div>
+              <div class="step-desc">
+                Open <code>charts/gas_influence_cumul_monthly.html</code> in a browser to verify the
+                current year's line has extended. The 2026 line should update automatically — no hardcoded
+                data values to change.
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="caveat">
+          <span class="caveat-icon">⚠️</span>
+          <div class="caveat-text">
+            <strong>Known data gap — AR3 CFD generation:</strong>
+            The LCCC "Actual CfD Generation" dataset does not include AR3 projects
+            (Dogger Bank A, Dogger Bank B, Sofia). These are not yet settled through
+            the standard LCCC payment mechanism. This means any CFD-vs-demand analysis
+            will understate CFD share by roughly 3–4 percentage points until LCCC adds
+            AR3 to their actuals dataset.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SRMC constants -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon section-icon-purple">⚙️</div>
+        <h2>Key constants (all in config.py)</h2>
+      </div>
+      <div class="section-body">
+        <div class="info-grid">
+          <div class="info-item">
+            <div class="info-label">CCGT thermal efficiency</div>
+            <div class="info-value">0.58 (58%, NCV basis)</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Gas CO₂ intensity</div>
+            <div class="info-value">0.202 tCO₂/MWh</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Carbon Price Support</div>
+            <div class="info-value">£18/t CO₂ (UK Treasury levy, frozen since 2015)</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Variable O&amp;M</div>
+            <div class="info-value">£1.69/MWh (€2/MWh at 0.845 EUR/GBP)</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Ramp discount</div>
+            <div class="info-value">−£15/MWh (accounts for CCGTs bidding below SRMC when ramping)</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Market price cap</div>
+            <div class="info-value">£500/MWh (applied before ramp discount)</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Carbon fallback (if no CSV)</div>
+            <div class="info-value">2023: £55/t · 2024: £40/t · 2025: £38/t · 2026: £36/t</div>
+          </div>
+        </div>
+        <div style="margin-top:12px;">
+          <p style="font-size:12px;color:var(--text-tertiary);">Year colours: 2022 #c0c8d2 · 2023 #e85f37 · 2024 #a074fb · 2025 #467ee4 · 2026 #4db8a4</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      Modo Energy · GB Research · <a href="https://zachjmodo.github.io/automation-dashboard/" style="color:var(--purple);text-decoration:none;">← Back to dashboard</a>
+    </div>
+
+  </div>
+</body>
+</html>

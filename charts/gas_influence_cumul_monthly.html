@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cumulative gas-influenced hours</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.0/plotly.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'DM Sans', sans-serif; background: #fff; display: flex; flex-direction: column; height: 100vh; padding: 24px 32px 16px; }
+  h2 { font-size: 18px; font-weight: 600; color: #111; margin-bottom: 4px; }
+  p.sub { font-size: 13px; color: #666; margin-bottom: 16px; }
+  #chart { flex: 1; min-height: 0; }
+  .footer { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; font-size: 11px; color: #999; }
+  .footer .wordmark { font-family: 'DM Sans', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: 0.25em; color: #333333; white-space: nowrap; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<h2>Cumulative gas-influenced power price hours</h2>
+<p class="sub">Hours where N2EX day-ahead price ≥ CCGT SRMC, cumulative within each calendar year</p>
+<div id="chart"></div>
+<div class="footer">
+  <span>Source: Modo Energy, ICAP &nbsp;|&nbsp; SRMC: 58% efficiency; UK ETS + £18/t CPS; +£1.69/MWh O&amp;M; −£15/MWh ramp discount.</span>
+  <span class="wordmark">MODOENERGY</span>
+</div>
+<script>
+const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+const series = [
+  { year: 2022, color: '#c0c8d2', width: 2,
+    values: [658,1219,1903,2566,3237,3911,4627,5364,6052,6685,7310,7911] },
+  { year: 2023, color: '#e85f37', width: 2,
+    values: [590,1224,1896,2570,3303,3995,4609,5313,5958,6515,7162,7698] },
+  { year: 2024, color: '#a074fb', width: 2,
+    values: [679,1304,1956,2461,3139,3711,4374,4843,5469,6127,6801,7342] },
+  { year: 2025, color: '#467ee4', width: 2,
+    values: [673,1284,1958,2588,3171,3656,4355,4969,5492,6056,6684,7354] },
+  { year: 2026, color: '#4db8a4', width: 3,
+    values: [700,1337,1875,2094,null,null,null,null,null,null,null,null] },
+];
+
+const traces = series.map(s => {
+  const x = months.filter((_, i) => s.values[i] !== null);
+  const y = s.values.filter(v => v !== null);
+  return {
+    x, y,
+    name: String(s.year),
+    mode: 'lines+markers',
+    line: { color: s.color, width: s.width },
+    marker: { color: s.color, size: 5 },
+    hovertemplate: `%{x}: %{y:,} hrs<extra>${s.year}</extra>`
+  };
+});
+
+// End-of-line labels
+const annotations = series.map(s => {
+  const lastIdx = s.values.reduce((acc, v, i) => v !== null ? i : acc, -1);
+  return {
+    x: months[lastIdx],
+    y: s.values[lastIdx],
+    xref: 'x', yref: 'y',
+    text: `  ${s.year}`,
+    showarrow: false,
+    xanchor: 'left',
+    font: { family: 'DM Sans', size: 12, color: s.color }
+  };
+});
+
+Plotly.newPlot('chart', traces, {
+  margin: { t: 10, r: 80, b: 40, l: 60 },
+  xaxis: {
+    showgrid: false,
+    showline: false,
+    tickfont: { family: 'DM Sans', size: 12, color: '#888' },
+  },
+  yaxis: {
+    title: { text: 'Cumulative hours', font: { family: 'DM Sans', size: 12, color: '#888' } },
+    gridcolor: '#E8E8E8',
+    showline: false,
+    zeroline: false,
+    tickfont: { family: 'DM Sans', size: 12, color: '#888' },
+    tickformat: ',d'
+  },
+  legend: { orientation: 'h', x: 0, y: 1.04, font: { family: 'DM Sans', size: 12 } },
+  hovermode: 'x unified',
+  hoverlabel: { bgcolor: '#333', font: { family: 'DM Sans', color: '#fff', size: 12 } },
+  plot_bgcolor: '#fff',
+  paper_bgcolor: '#fff',
+  annotations
+}, { responsive: true, displayModeBar: false });
+</script>
+</body>
+</html>

@@ -1,0 +1,254 @@
+[
+  {
+    "year": 2022,
+    "month": 5,
+    "total_hours": 216,
+    "gas_influenced_hours": 193,
+    "pct_gas_influenced": 89.35
+  },
+  {
+    "year": 2022,
+    "month": 6,
+    "total_hours": 720,
+    "gas_influenced_hours": 674,
+    "pct_gas_influenced": 93.61
+  },
+  {
+    "year": 2022,
+    "month": 7,
+    "total_hours": 744,
+    "gas_influenced_hours": 716,
+    "pct_gas_influenced": 96.24
+  },
+  {
+    "year": 2022,
+    "month": 8,
+    "total_hours": 744,
+    "gas_influenced_hours": 737,
+    "pct_gas_influenced": 99.06
+  },
+  {
+    "year": 2022,
+    "month": 9,
+    "total_hours": 720,
+    "gas_influenced_hours": 688,
+    "pct_gas_influenced": 95.56
+  },
+  {
+    "year": 2022,
+    "month": 10,
+    "total_hours": 744,
+    "gas_influenced_hours": 633,
+    "pct_gas_influenced": 85.08
+  },
+  {
+    "year": 2022,
+    "month": 11,
+    "total_hours": 720,
+    "gas_influenced_hours": 625,
+    "pct_gas_influenced": 86.81
+  },
+  {
+    "year": 2022,
+    "month": 12,
+    "total_hours": 744,
+    "gas_influenced_hours": 601,
+    "pct_gas_influenced": 80.78
+  },
+  {
+    "year": 2023,
+    "month": 5,
+    "total_hours": 624,
+    "gas_influenced_hours": 616,
+    "pct_gas_influenced": 98.72
+  },
+  {
+    "year": 2023,
+    "month": 6,
+    "total_hours": 720,
+    "gas_influenced_hours": 692,
+    "pct_gas_influenced": 96.11
+  },
+  {
+    "year": 2023,
+    "month": 7,
+    "total_hours": 744,
+    "gas_influenced_hours": 614,
+    "pct_gas_influenced": 82.53
+  },
+  {
+    "year": 2023,
+    "month": 8,
+    "total_hours": 744,
+    "gas_influenced_hours": 704,
+    "pct_gas_influenced": 94.62
+  },
+  {
+    "year": 2023,
+    "month": 9,
+    "total_hours": 720,
+    "gas_influenced_hours": 645,
+    "pct_gas_influenced": 89.58
+  },
+  {
+    "year": 2023,
+    "month": 10,
+    "total_hours": 744,
+    "gas_influenced_hours": 557,
+    "pct_gas_influenced": 74.87
+  },
+  {
+    "year": 2023,
+    "month": 11,
+    "total_hours": 720,
+    "gas_influenced_hours": 647,
+    "pct_gas_influenced": 89.86
+  },
+  {
+    "year": 2023,
+    "month": 12,
+    "total_hours": 744,
+    "gas_influenced_hours": 536,
+    "pct_gas_influenced": 72.04
+  },
+  {
+    "year": 2024,
+    "month": 5,
+    "total_hours": 336,
+    "gas_influenced_hours": 305,
+    "pct_gas_influenced": 90.77
+  },
+  {
+    "year": 2024,
+    "month": 6,
+    "total_hours": 720,
+    "gas_influenced_hours": 572,
+    "pct_gas_influenced": 79.44
+  },
+  {
+    "year": 2024,
+    "month": 7,
+    "total_hours": 744,
+    "gas_influenced_hours": 663,
+    "pct_gas_influenced": 89.11
+  },
+  {
+    "year": 2024,
+    "month": 8,
+    "total_hours": 744,
+    "gas_influenced_hours": 469,
+    "pct_gas_influenced": 63.04
+  },
+  {
+    "year": 2024,
+    "month": 9,
+    "total_hours": 720,
+    "gas_influenced_hours": 626,
+    "pct_gas_influenced": 86.94
+  },
+  {
+    "year": 2024,
+    "month": 10,
+    "total_hours": 744,
+    "gas_influenced_hours": 658,
+    "pct_gas_influenced": 88.44
+  },
+  {
+    "year": 2024,
+    "month": 11,
+    "total_hours": 720,
+    "gas_influenced_hours": 674,
+    "pct_gas_influenced": 93.61
+  },
+  {
+    "year": 2024,
+    "month": 12,
+    "total_hours": 744,
+    "gas_influenced_hours": 541,
+    "pct_gas_influenced": 72.72
+  },
+  {
+    "year": 2025,
+    "month": 5,
+    "total_hours": 264,
+    "gas_influenced_hours": 160,
+    "pct_gas_influenced": 60.61
+  },
+  {
+    "year": 2025,
+    "month": 6,
+    "total_hours": 720,
+    "gas_influenced_hours": 485,
+    "pct_gas_influenced": 67.36
+  },
+  {
+    "year": 2025,
+    "month": 7,
+    "total_hours": 744,
+    "gas_influenced_hours": 699,
+    "pct_gas_influenced": 93.95
+  },
+  {
+    "year": 2025,
+    "month": 8,
+    "total_hours": 744,
+    "gas_influenced_hours": 614,
+    "pct_gas_influenced": 82.53
+  },
+  {
+    "year": 2025,
+    "month": 9,
+    "total_hours": 720,
+    "gas_influenced_hours": 523,
+    "pct_gas_influenced": 72.64
+  },
+  {
+    "year": 2025,
+    "month": 10,
+    "total_hours": 744,
+    "gas_influenced_hours": 564,
+    "pct_gas_influenced": 75.81
+  },
+  {
+    "year": 2025,
+    "month": 11,
+    "total_hours": 720,
+    "gas_influenced_hours": 628,
+    "pct_gas_influenced": 87.22
+  },
+  {
+    "year": 2025,
+    "month": 12,
+    "total_hours": 744,
+    "gas_influenced_hours": 670,
+    "pct_gas_influenced": 90.05
+  },
+  {
+    "year": 2026,
+    "month": 1,
+    "total_hours": 744,
+    "gas_influenced_hours": 700,
+    "pct_gas_influenced": 94.09
+  },
+  {
+    "year": 2026,
+    "month": 2,
+    "total_hours": 672,
+    "gas_influenced_hours": 637,
+    "pct_gas_influenced": 94.79
+  },
+  {
+    "year": 2026,
+    "month": 3,
+    "total_hours": 744,
+    "gas_influenced_hours": 538,
+    "pct_gas_influenced": 72.31
+  },
+  {
+    "year": 2026,
+    "month": 4,
+    "total_hours": 624,
+    "gas_influenced_hours": 447,
+    "pct_gas_influenced": 71.63
+  }
+]
